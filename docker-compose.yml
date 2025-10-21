@@ -2,9 +2,25 @@ version: '3.8'
 
 services:
   backend:
+    build: ./backend
+    container_name: flask_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres_flask
+    environment:
+      - DATABASE_URL=postgresql://user:userpassword@postgres_flask:5432/flaskdb
+      - FLASK_ENV=development
 
   frontend:
- 
+    build: ./frontend
+    container_name: react_frontend
+    restart: always
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
 
   postgres_flask:
     image: postgres:latest
@@ -21,3 +37,4 @@ services:
 
 volumes:
   postgres_data:
+
